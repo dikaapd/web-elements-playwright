@@ -1,0 +1,17 @@
+{
+  "name": "web-elements-playwright",
+  "version": "1.0.0",
+  "description": "Portofolio QA: uji otomasi elemen web yang rumit di The Internet dan DemoQA dengan Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:the-internet": "playwright test --project=the-internet",
+    "test:demoqa": "playwright test --project=demoqa",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": ["qa", "playwright", "test-automation", "e2e"],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
