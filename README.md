@@ -83,8 +83,20 @@ DemoQA memuat iklan pihak ketiga yang kadang menutupi tombol. `fixtures/demoqa.j
 
 ## Hasil (29 Des 2026)
 
-- **The Internet:** 25 dari 25 tes berjalan sesuai harapan: 24 lulus, dan TI-25 gagal seperti yang diharapkan karena BUG-01. Seluruh suite dijalankan 5 kali berturut-turut (125 run) dan semuanya stabil, tanpa tes flaky.
-- **DemoQA:** 16 tes sudah ditulis. Langkah DQ-01 s.d. DQ-05, DQ-09 s.d. DQ-11, DQ-13, DQ-15 dan DQ-16 sudah dicoba manual di browser, tapi suite otomatisnya belum dijalankan (lihat catatan di bawah). Status per tes ada di `docs/test-cases.md`.
+Dijalankan di GitHub Actions terhadap situs live:
+
+- **The Internet:** 25 dari 25 tes berjalan sesuai harapan: 24 lulus, dan TI-25 gagal seperti yang diharapkan karena BUG-01. Saat dibuat, suite ini juga dijalankan 5 kali berturut-turut (125 run) dan semuanya stabil.
+- **DemoQA:** 16 dari 16 tes lulus.
+
+### Pelajaran dari DQ-16 (drag and drop DemoQA)
+
+Di percobaan pertama, DQ-16 lulus saat dicoba manual tapi gagal di CI. Penyebabnya:
+
+1. Kotak "Drag Me" baru bisa di-drag setelah jQuery UI selesai dipasang di halaman. Tandanya, elemen mendapat class `ui-draggable` dan `ui-droppable`.
+2. Tes membuka halaman lalu langsung men-drag. Di CI yang cepat, saat itu class tersebut belum ada. Mouse bergerak, tapi belum ada kode yang mendengarkan, jadi kotak tidak pindah dan teks "Dropped!" tidak muncul.
+3. Mencoba gerakan mouse yang lebih pelan tidak membantu, karena masalahnya waktu, bukan cara men-drag.
+
+Penyebab ini ditemukan dengan mencetak HTML kotak sebelum dan sesudah drag di CI: sebelum drag, class `ui-draggable` belum ada. Perbaikannya, tes menunggu kedua class itu muncul sebelum men-drag. Ini bukan bug situs, tapi contoh tes yang bergantung pada waktu (race condition).
 
 ## Bug yang ditemukan
 
@@ -98,4 +110,4 @@ Detail lengkap ada di `docs/bug-reports.md`.
 
 ## Catatan lingkungan
 
-Saat proyek ini dibuat, mesin pengujian tidak bisa mengakses kedua situs secara langsung. The Internet dijalankan dari source code resminya di lokal (`http://localhost:5000`). Daftar halaman versi lokal itu sama dengan situs live per 29 Des 2026. DemoQA tidak punya source code publik, jadi tes otomatisnya perlu dijalankan dari komputer yang bisa membuka demoqa.com, misalnya laptop sendiri atau GitHub Actions.
+Saat proyek ini dibuat, mesin pengembangannya tidak bisa membuka kedua situs. The Internet dikembangkan dengan source code resminya di lokal (`THE_INTERNET_URL=http://localhost:5000`). Hasil akhir di atas berasal dari GitHub Actions, yang menjalankan tes terhadap situs live.

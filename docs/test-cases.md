@@ -1,8 +1,7 @@
 # Test Cases
 
 Status per 29 Des 2026:
-- **Lulus**: dijalankan otomatis dan lulus.
-- **Dicek manual**: langkahnya sudah dicoba manual di browser, tes otomatisnya belum dijalankan (lihat README, bagian "Catatan lingkungan").
+- **Lulus**: dijalankan otomatis di GitHub Actions terhadap situs live dan lulus.
 - **Gagal (bug)**: gagal karena bug yang tercatat di `bug-reports.md`.
 
 ## The Internet
@@ -39,19 +38,19 @@ Status per 29 Des 2026:
 
 | ID | Halaman | Skenario | Langkah singkat | Hasil yang diharapkan | Tipe | Status |
 |---|---|---|---|---|---|---|
-| DQ-01 | /text-box | Kirim data valid | Isi nama, email, alamat, klik Submit | Data tampil di kotak output | Positif | Dicek manual |
-| DQ-02 | /text-box | Email tidak valid | Isi email "bukan-email", klik Submit | Kolom email ditandai merah, output tidak muncul | Negatif | Dicek manual |
-| DQ-03 | /radio-button | Pilih Impressive | Klik "Impressive" | "You have selected Impressive" | Positif | Dicek manual |
-| DQ-04 | /radio-button | Opsi No | Cek radio "No" | Radio dalam keadaan disabled | Negatif | Dicek manual |
-| DQ-05 | /webtables | Tambah baris | Klik Add, isi form Registration, Submit | Baris baru muncul dengan data yang sama | Positif | Dicek manual |
-| DQ-06 | /webtables | Cari data | Ketik "Cantrell" di kolom cari | Hanya baris Alden Cantrell tampil | Positif | Belum dicek |
-| DQ-07 | /webtables | Edit gaji | Klik Edit di baris Kierra, ubah gaji ke 5000 | Kolom Salary berubah jadi 5000 | Positif | Belum dicek |
-| DQ-08 | /webtables | Hapus baris | Klik Delete di baris Cierra | Baris Cierra hilang | Positif | Belum dicek |
-| DQ-09 | /buttons | Double click | Double click tombol | "You have done a double click" | Positif | Dicek manual |
-| DQ-10 | /buttons | Right click | Klik kanan tombol | "You have done a right click" | Positif | Dicek manual |
-| DQ-11 | /buttons | Klik biasa | Klik tombol "Click Me" | "You have done a dynamic click" | Positif | Dicek manual |
-| DQ-12 | /alerts | Alert tertunda | Klik tombol kedua, tunggu 5 detik | Alert muncul | Positif | Belum dicek |
-| DQ-13 | /alerts | Confirm Cancel | Klik tombol confirm, tekan Cancel | "You selected Cancel" | Negatif | Dicek manual |
-| DQ-14 | /alerts | Prompt diisi | Klik tombol prompt, isi nama | "You entered Tuan QA" | Positif | Belum dicek |
-| DQ-15 | /frames | Baca isi iframe | Buka halaman, baca judul di iframe pertama | "This is a sample page" | Positif | Dicek manual |
-| DQ-16 | /droppable | Drag and drop | Drag "Drag Me" ke "Drop Here" | Teks berubah jadi "Dropped!" | Positif | Dicek manual |
+| DQ-01 | /text-box | Kirim data valid | Isi nama, email, alamat, klik Submit | Data tampil di kotak output | Positif | Lulus |
+| DQ-02 | /text-box | Email tidak valid | Isi email "bukan-email", klik Submit | Kolom email ditandai merah, output tidak muncul | Negatif | Lulus |
+| DQ-03 | /radio-button | Pilih Impressive | Klik "Impressive" | "You have selected Impressive" | Positif | Lulus |
+| DQ-04 | /radio-button | Opsi No | Cek radio "No" | Radio dalam keadaan disabled | Negatif | Lulus |
+| DQ-05 | /webtables | Tambah baris | Klik Add, isi form Registration, Submit | Baris baru muncul dengan data yang sama | Positif | Lulus |
+| DQ-06 | /webtables | Cari data | Ketik "Cantrell" di kolom cari | Hanya baris Alden Cantrell tampil | Positif | Lulus |
+| DQ-07 | /webtables | Edit gaji | Klik Edit di baris Kierra, ubah gaji ke 5000 | Kolom Salary berubah jadi 5000 | Positif | Lulus |
+| DQ-08 | /webtables | Hapus baris | Klik Delete di baris Cierra | Baris Cierra hilang | Positif | Lulus |
+| DQ-09 | /buttons | Double click | Double click tombol | "You have done a double click" | Positif | Lulus |
+| DQ-10 | /buttons | Right click | Klik kanan tombol | "You have done a right click" | Positif | Lulus |
+| DQ-11 | /buttons | Klik biasa | Klik tombol "Click Me" | "You have done a dynamic click" | Positif | Lulus |
+| DQ-12 | /alerts | Alert tertunda | Klik tombol kedua, tunggu 5 detik | Alert muncul | Positif | Lulus |
+| DQ-13 | /alerts | Confirm Cancel | Klik tombol confirm, tekan Cancel | "You selected Cancel" | Negatif | Lulus |
+| DQ-14 | /alerts | Prompt diisi | Klik tombol prompt, isi nama | "You entered Tuan QA" | Positif | Lulus |
+| DQ-15 | /frames | Baca isi iframe | Buka halaman, baca judul di iframe pertama | "This is a sample page" | Positif | Lulus |
+| DQ-16 | /droppable | Drag and drop | Drag "Drag Me" ke "Drop Here" | Teks berubah jadi "Dropped!" | Positif | Lulus |
