@@ -22,6 +22,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=${{ matrix.project }}
+      - name: Show page snapshot of failed tests
+        if: ${{ failure() }}
+        run: find test-results -name error-context.md -exec sh -c 'echo "== $1"; cat "$1"' _ {} \;
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
